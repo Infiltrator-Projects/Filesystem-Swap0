@@ -292,7 +292,9 @@ static int publish(SwapArea *a, const uint8_t *page, uint8_t *witness)
 
 static int format_held(const IfsFsHostRuntimeV2 *h, uint32_t variant, const char *label, uint32_t flags)
 {
-    if (!ifs_fs_host_v2_valid(h) || !label) return IFS_FS_INVALID;
+    if (!ifs_fs_host_v2_valid(h)) return IFS_FS_INVALID;
+    /* The profile has no label field. Generic V2 consumers omit it. */
+    if (!label) label = "";
     if (!valid_variant(variant) || (variant & SWAP_AMBIGUOUS) ||
         (flags & ~IFS_FS_FORMAT_SCAN_BAD_UNITS)) return IFS_FS_UNSUPPORTED;
     if (h->capabilities & IFS_FS_HOST_READ_ONLY) return IFS_FS_ACCESS;

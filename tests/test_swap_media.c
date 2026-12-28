@@ -138,7 +138,7 @@ static void exercise_layout(uint32_t variant, uint32_t sector)
     IfsFsMediaTargetV2 target={&h,variant};
     for (size_t i=0;i<d.bytes;++i) d.live[i]=(uint8_t)(i*17u+5u);
     memcpy(d.stable,d.live,d.bytes);
-    MUST(media->volume.format(&h,variant,(variant & V0)?"":"format",0)==IFS_FS_OK);
+    MUST(media->volume.format(&h,variant,NULL,0)==IFS_FS_OK);
     size_t size=d.bytes;
     uint8_t *before=malloc(size);
     MUST(before);
