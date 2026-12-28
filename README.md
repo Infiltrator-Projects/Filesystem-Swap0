@@ -19,19 +19,19 @@ Linux swap version 0 — independent native InfiltratorOS Common V2 provider.
 
 The historical SWAP-SPACE paging-area header uses a bitmap to describe usable pages. The inherited implementation covers little-endian and big-endian 32-/64-bit bitmap profiles and 4–64 KiB page sizes. These are geometry/encoding modes, not additional providers.
 
-**Status: repository established; independent implementation pending.** The project has been separated architecturally from the [existing combined source repository](https://github.com/Infiltrator-Projects/Filesystem-Swap1). Its functionality and historical qualification are not automatically inherited by this repository. No local runtime, formatter, installable package or verified release is claimed.
+`SWAP0.so` exports a Common V2 paging provider with the ID `swap0`. It owns the historic SWAP-SPACE bitmap, with 15 combinations of native page size and bitmap order. The API requires an explicit order for ambiguous images. It omits labels, UUIDs and file operations.
 
-## 2. Implementation and integration contract
+## 2. Media operations
 
-The target is a native shared object exporting the canonical `infiltrator_filesystem_api_v2` through [Common V2](https://github.com/Infiltrator-Projects/Libraries). The proposed provider identity is `swap0`; the compiled descriptor, package and consumer integration must agree before publication. This is a paging-area provider, not a hierarchical filesystem. Expose native paging-area recognition, formatting, geometry, allocation and applicable integrity operations; do not invent a file namespace or firmware file reader. Format recognition must not claim another provider's independently assigned format. Use bounded partition-relative host I/O; no Common V1, kernel VFS/FUSE, external formatter, worker protocol, fabricated allocation or success fallback.
+The module provides probe, format, inspection, allocation mapping, verification, offline resize, retirement, discard and interrupted-update recovery. Tests cover the historical util-linux header, read-only refusal, concurrent independent media and injected failures. The tests use disposable storage. Original kernel interoperability requires separate evidence.
 
 ## 3. Source provenance and completion
 
-The extraction starting point is [Swap1: module/swap_header.c](https://github.com/Infiltrator-Projects/Filesystem-Swap1/blob/9d3ecd0fc5024c2f8138ae47672797c47f448fe4/module/swap_header.c). Preserve applicable inherited licences and notices; new project-authored code is GPL-3.0-or-later. Extract only the assigned format and retain its native variants. Validate against original-format references and independent media; record implementation completion separately from qualification. A historical combined-provider release is not a release of this provider.
+The module and tests were extracted from [Swap1 at 24e929b](https://github.com/Infiltrator-Projects/Filesystem-Swap1/tree/24e929b247a8b89cf65662b3f0de7efa4e05c909). Earlier provenance is recorded in [Swap1: module/swap_header.c](https://github.com/Infiltrator-Projects/Filesystem-Swap1/blob/9d3ecd0fc5024c2f8138ae47672797c47f448fe4/module/swap_header.c). Preserve applicable inherited licences and notices; new project-authored code is GPL-3.0-or-later. Extract only the assigned format and retain its native variants. Validate against original-format references and independent media; record implementation completion separately from qualification. A historical combined-provider release is not a release of this provider.
 
 ## 4. Build and release policy
 
-The intended release is a portable amd64 DEB and CPU-native source-first RUN; GitHub supplies the automatic source archive. Installation paths, technical documentation and build commands must be documented from the actual implementation once present. No package or BOOT support is currently asserted.
+The portable DEB and CPU-native RUN install `/System/Filesystems/SWAP0.so` and `/System/Resources/Documentation/Filesystem-Swap0.pdf`. Build with CMake and run CTest in GitHub Actions. BOOT and file relocation do not apply to paging areas.
 
 ## Technical reference
 

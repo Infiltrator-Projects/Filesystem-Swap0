@@ -1,0 +1,7 @@
+{
+  "repository": "Filesystem-Swap0",
+  "module": "SWAP0.so",
+  "pdf": "docs/Swap0.pdf",
+  "abi": "infiltrator_filesystem_api_v2",
+  "build_system": "cmake"
+}
