@@ -3,6 +3,7 @@
  * Its descriptor lets both legacy-length and media-aware V2 clients negotiate
  * the same VOLUME group without manufacturing a mounted directory namespace.
  */
+#include <infiltratr/filesystem_partition_provider_v2.h>
 #include "swap_internal.h"
 #include <infiltratr/filesystem_format_choices_v2.h>
 #include <string.h>
@@ -103,13 +104,16 @@ static const IfsFsGroupHeaderV2 *group(uint32_t id,
     if (id == IFS_FS_GROUP_FORMAT_PROFILE) return &format_profile_ops.base.header;
     return NULL;
 }
-static const IfsFsModuleApiV2 api = {
-    IFS_FS_COMMON_ABI_V2, sizeof(IfsFsModuleApiV2), "swap0",
+static const IfsPartitionModuleV2 api = {
+    {
+    IFS_FS_COMMON_ABI_V2, sizeof(IfsPartitionModuleV2), "swap0",
     (IFS_FS_PROFILE_HOSTED | IFS_FS_PROFILE_FREESTANDING | IFS_FS_PROFILE_FIRMWARE),
     IFS_FS_GROUP_BIT(IFS_FS_GROUP_CORE) |
         IFS_FS_GROUP_BIT(IFS_FS_GROUP_VOLUME) |
         IFS_FS_GROUP_BIT(IFS_FS_GROUP_FORMAT_PROFILE),
     group
+},
+    IFS_PARTITION_PROVIDER_V2
 };
 __attribute__((visibility("default")))
-const IfsFsModuleApiV2 *infiltrator_filesystem_api_v2(void) { return &api; }
+const IfsFsModuleApiV2 *infiltrator_filesystem_api_v2(void) { return &api.base; }
