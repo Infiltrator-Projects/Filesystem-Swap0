@@ -3,7 +3,7 @@
  * Its descriptor lets both legacy-length and media-aware V2 clients negotiate
  * the same VOLUME group without manufacturing a mounted directory namespace.
  */
-#include <infiltratr/filesystem_partition_provider_v2.h>
+#include "filesystem_partition_provider_v2.h"
 #include "swap_internal.h"
 #include <infiltratr/filesystem_format_choices_v2.h>
 #include <string.h>
