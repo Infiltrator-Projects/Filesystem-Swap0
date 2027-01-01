@@ -58,18 +58,14 @@ if(BUILD_TESTING)
     target_link_libraries(swap-module-test PRIVATE swap-driver InfiltratrCommon::Common)
     add_test(NAME swap-so-interface-and-format COMMAND swap-module-test "${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/util-linux-2.12r-v0.header")
 endif()
-# Generate the same versioned PDF as the standalone native source installer.
+# Stage the same reviewed handbook in CMake and source-first packages.
 set(SWAP_GENERATED_PDF "${CMAKE_CURRENT_BINARY_DIR}/Filesystem-Swap0.pdf")
 add_custom_command(
  OUTPUT "${SWAP_GENERATED_PDF}"
- COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/standalone/generate_manual.py"
-         "${CMAKE_CURRENT_SOURCE_DIR}/VERSION"
-         "${CMAKE_CURRENT_SOURCE_DIR}/docs/Swap0.pdfstreams"
-         "${SWAP_GENERATED_PDF}"
- DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/VERSION"
-         "${CMAKE_CURRENT_SOURCE_DIR}/docs/Swap0.pdfstreams"
-         "${CMAKE_CURRENT_SOURCE_DIR}/standalone/manual.py"
-         "${CMAKE_CURRENT_SOURCE_DIR}/standalone/generate_manual.py"
+ COMMAND "${CMAKE_COMMAND}" -E copy_if_different
+         "${CMAKE_CURRENT_SOURCE_DIR}/docs/Swap0.pdf" "${SWAP_GENERATED_PDF}"
+ DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/docs/Swap0.pdf"
+ COMMENT "Stage the offline engineering handbook"
  VERBATIM)
 add_custom_target(swap-manual ALL DEPENDS "${SWAP_GENERATED_PDF}")
 install(TARGETS swap-driver LIBRARY DESTINATION /System/Filesystems)
