@@ -68,6 +68,6 @@ add_custom_command(
  COMMENT "Stage the offline engineering handbook"
  VERBATIM)
 add_custom_target(swap-manual ALL DEPENDS "${SWAP_GENERATED_PDF}")
-install(TARGETS swap-driver LIBRARY DESTINATION /System/Filesystems)
+install(FILES "$<TARGET_FILE:swap-driver>" DESTINATION /System/Libraries/Filesystems RENAME "Swap 0.so")
 install(FILES "${SWAP_GENERATED_PDF}"
-        DESTINATION /System/Resources/Documentation)
+        DESTINATION /System/Resources/Manuals/Filesystems RENAME "Swap 0.pdf")

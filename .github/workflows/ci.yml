@@ -32,10 +32,10 @@ jobs:
           trap 'rm -rf "$stage"' EXIT
           DESTDIR="$stage" cmake --install build
           test "$(find "$stage" -type f | wc -l)" -eq 2
-          test -s "$stage/System/Filesystems/SWAP0.so"
-          test -s "$stage/System/Resources/Documentation/Filesystem-Swap0.pdf"
-          test "$(head -c 5 "$stage/System/Resources/Documentation/Filesystem-Swap0.pdf")" = '%PDF-'
-          cmp build/Filesystem-Swap0.pdf "$stage/System/Resources/Documentation/Filesystem-Swap0.pdf"
+          test -s "$stage/System/Libraries/Filesystems/Swap 0.so"
+          test -s "$stage/System/Resources/Manuals/Filesystems/Swap 0.pdf"
+          test "$(head -c 5 "$stage/System/Resources/Manuals/Filesystems/Swap 0.pdf")" = '%PDF-'
+          cmp build/Filesystem-Swap0.pdf "$stage/System/Resources/Manuals/Filesystems/Swap 0.pdf"
       - uses: actions/upload-artifact@v4
         with:
           name: SWAP-so

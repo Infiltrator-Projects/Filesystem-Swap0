@@ -52,7 +52,7 @@ The module and tests were extracted from [Swap1 at 24e929b](https://github.com/I
 
 ## 4. Build and release policy
 
-The portable DEB and CPU-native RUN install `/System/Filesystems/SWAP0.so` and `/System/Resources/Documentation/Filesystem-Swap0.pdf`. Build with CMake and run CTest in GitHub Actions. BOOT and file relocation do not apply to paging areas.
+The portable DEB and CPU-native RUN install `/System/Libraries/Filesystems/Swap 0.so` and `/System/Resources/Manuals/Filesystems/Swap 0.pdf`. Build with CMake and run CTest in GitHub Actions. BOOT and file relocation do not apply to paging areas.
 
 ## Technical reference
 
