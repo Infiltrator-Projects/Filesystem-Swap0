@@ -8,10 +8,28 @@
 #include <infiltratr/filesystem_format_choices_v2.h>
 #include <string.h>
 
-static const IfsFsCoreOpsV2 core = {
-    .header = {IFS_FS_GROUP_ABI_V2, sizeof(IfsFsCoreOpsV2),
-               IFS_FS_GROUP_CORE, 0u, IFS_FS_CORE_PROBE},
-    .probe = swap_probe
+#include "filesystem_identity_v2.h"
+
+static int identify_format_v2(const IfsFsHostRuntimeV2 *h)
+{
+    static const uint64_t offsets[] = { 4086u, 8182u, 16374u, 32758u, 65526u };
+    uint8_t b[10];
+    for (unsigned i = 0; i < sizeof offsets / sizeof offsets[0]; ++i) {
+        int rc = ifs_id_read(h, offsets[i], b, sizeof b);
+        if (rc == IFS_FS_NOT_FOUND) continue;
+        if (rc) return rc;
+        if (ifs_id_bytes(b, "SWAP-SPACE", 10)) return IFS_FS_OK;
+    }
+    return IFS_FS_NOT_FOUND;
+}
+
+static const IfsFsIdentityCoreV2 core = {
+    {
+        .header = {IFS_FS_GROUP_ABI_V2, sizeof(IfsFsIdentityCoreV2),
+                   IFS_FS_GROUP_CORE, 0u, IFS_FS_CORE_PROBE},
+        .probe = swap_probe
+    },
+    IFS_FS_IDENTITY_TAG_V2, identify_format_v2
 };
 static const IfsFsVolumeIdentityOpsV2 volume = {
     .media = {
@@ -99,7 +117,7 @@ static const IfsFsGroupHeaderV2 *group(uint32_t id,
     if (minimum > IFS_FS_GROUP_ABI_V2 ||
         maximum < IFS_FS_GROUP_ABI_V2)
         return NULL;
-    if (id == IFS_FS_GROUP_CORE) return &core.header;
+    if (id == IFS_FS_GROUP_CORE) return &core.base.header;
     if (id == IFS_FS_GROUP_VOLUME) return &volume.media.volume.header;
     if (id == IFS_FS_GROUP_FORMAT_PROFILE) return &format_profile_ops.base.header;
     return NULL;
